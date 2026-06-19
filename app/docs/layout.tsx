@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: "Convergence UI 2.0 Documentation",
     description:
       "Headless OKLCH theme engine docs with React editor, SSR helpers, import/export flows, and API examples.",
-    url: "https://convergence.suryansu.pro/docs",
+    url: "https://convergence.suryansu.in/docs",
     type: "website",
     images: [
       {

@@ -145,7 +145,7 @@ export default async function Image() {
             color: "#686f68",
           }}
         >
-          convergence.suryansu.pro/docs
+          convergence.suryansu.in/docs
         </div>
       </div>
     ),

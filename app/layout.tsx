@@ -23,7 +23,7 @@ const playfairSerif = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://convergence.suryansu.pro"),
+  metadataBase: new URL("https://convergence.suryansu.in"),
   title: {
     default: "Convergence UI",
     template: "%s | Convergence UI",
@@ -40,12 +40,12 @@ export const metadata: Metadata = {
     "live theme",
     "CSS variables",
   ],
-  authors: [{ name: "Suryansu", url: "https://suryansu.pro" }],
+  authors: [{ name: "Suryansu", url: "https://suryansu.in" }],
   openGraph: {
     title: "Convergence UI — Live Theme Editor for Next.js",
     description:
       "Tweak colors, typography, borders and radius in real time. No code changes needed.",
-    url: "https://convergence.suryansu.pro",
+    url: "https://convergence.suryansu.in",
     siteName: "Convergence UI",
     locale: "en_US",
     type: "website",
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     description:
       "Tweak colors, typography, borders and radius in real time. No code changes needed.",
     images: ["/og-image.png"],
-    creator: "@suryansu.pro",
+    creator: "@suryansu.in",
   },
 };
 

@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://convergence.suryansu.pro/sitemap.xml',
+    sitemap: 'https://convergence.suryansu.in/sitemap.xml',
   }
 }

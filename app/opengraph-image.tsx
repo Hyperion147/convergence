@@ -103,7 +103,7 @@ export default async function Image() {
             color: "#686f68",
           }}
         >
-          convergence.suryansu.pro
+          convergence.suryansu.in
         </div>
       </div>
     ),
