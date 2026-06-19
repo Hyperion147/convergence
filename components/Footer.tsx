@@ -33,7 +33,7 @@ const Footer = () => {
                   </a>
                 </li>
                 <li>
-                  <a href="https://suryansu.pro" target="_blank" className="hover:text-primary transition-colors">
+                  <a href="https://suryansu.in" target="_blank" className="hover:text-primary transition-colors">
                     Portfolio
                   </a>
                 </li>
