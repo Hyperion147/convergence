@@ -4,25 +4,22 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { playClickSound } from "./ClickSound";
 import { smoothScrollToId } from "@/lib/smooth-scroll";
-import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
-interface TocItem {
-    id: string;
-    title: string;
-    level: number;
-}
 
-const tocItems: TocItem[] = [
+const tocItems = [
     { id: "installation", title: "Installation", level: 2 },
+    { id: "ai-setup", title: "Set up with AI", level: 3 },
     { id: "quick-start", title: "Quick Start", level: 2 },
-    { id: "add-the-editor", title: "Add the Editor", level: 3 },
-    { id: "use-the-engine-directly", title: "Use the Engine Directly", level: 3 },
-    { id: "render-theme-css-during-ssr", title: "Render Theme CSS During SSR", level: 3 },
+    { id: "add-the-editor", title: "Add the editor", level: 3 },
+    { id: "editor-props", title: "Editor props", level: 3 },
+    { id: "use-the-engine-directly", title: "Use the engine", level: 3 },
+    { id: "render-theme-css-during-ssr", title: "Server rendering", level: 3 },
+    { id: "share-an-engine", title: "Share an engine", level: 3 },
+    { id: "presets", title: "Presets", level: 2 },
+    { id: "generate-a-theme", title: "Generate a theme", level: 2 },
     { id: "theme-shape", title: "Theme Shape", level: 2 },
     { id: "import-and-export", title: "Import and Export", level: 2 },
     { id: "component-overrides", title: "Component Overrides", level: 2 },
     { id: "validation-and-qa", title: "Validation and QA", level: 2 },
-    { id: "public-api", title: "Public API", level: 2 },
 ];
 
 export function TableOfContents() {
@@ -67,15 +64,8 @@ export function TableOfContents() {
     };
 
     return (
-        <nav className="fixed left-8 top-12 hidden xl:block w-64">
-            <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary pb-4"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to Home
-          </Link>
-            <ul className="space-y-2 text-sm">
+        <nav aria-label="On this page" className="sticky top-24">
+            <ul className="space-y-1 text-sm">
                 {tocItems.map((item) => (
                     <li
                         key={item.id}
@@ -83,8 +73,8 @@ export function TableOfContents() {
                             "transition-all duration-300 ease-in-out border-l-2 pl-4",
                             item.level === 3 && "pl-8",
                             activeId === item.id
-                                ? "border-primary text-primary opacity-100 font-medium scale-105 origin-left"
-                                : "border-transparent text-muted-foreground opacity-50 hover:opacity-100 hover:text-foreground hover:border-border",
+                                ? "border-primary text-primary font-medium"
+                                : "border-transparent text-muted-foreground hover:text-foreground hover:border-border",
                         )}
                         onClick={playClickSound}
                     >

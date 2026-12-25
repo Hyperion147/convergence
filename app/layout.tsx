@@ -1,26 +1,17 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
-import "./globals.css"
-import { Convergence } from "convergence-ui";
-import ClickSpark from "@/components/ClickSpark";
-import SmoothScrollProvider from "@/components/SmoothScrollProvider";
-
+import { Inter } from "next/font/google";
 import { Toaster } from "react-hot-toast";
+import "./globals.css";
+import ClickSpark from "@/components/ClickSpark";
+import SiteHeader from "@/components/SiteHeader";
+import SmoothScrollProvider from "@/components/SmoothScrollProvider";
+import ThemeEditor from "@/components/ThemeEditor";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const inter = Inter({ subsets: ["latin"] });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const playfairSerif = Playfair_Display({
-  variable: "--font-playfair-serif",
-  subsets: ["latin"],
-});
+/** Runs before paint, so a saved dark mode does not flash light. */
+const RESTORE_MODE = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch{}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://convergence.suryansu.in"),
@@ -29,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s | Convergence UI",
   },
   description:
-    "Convergence UI is a live theme editor and UI kit for Next.js — tweak colors, typography, borders and radius in real time without touching code.",
+    "A live theme editor for React and Next.js. Edit colors, type, and layout on your real UI, then export Tailwind v4 or shadcn/ui code.",
   keywords: [
     "UI kit",
     "theme editor",
@@ -68,22 +59,32 @@ export const metadata: Metadata = {
   },
 };
 
-import { TooltipProvider } from "@/components/ui/tooltip";
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${playfairSerif.variable} antialiased`}
-      >
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: RESTORE_MODE }} />
+      </head>
+      <body className={`${inter.className} antialiased`}>
         <TooltipProvider>
           <SmoothScrollProvider />
-          <Convergence />
-          <Toaster />
+          <ThemeEditor />
+          <Toaster
+            toastOptions={{
+              style: {
+                background: "var(--card)",
+                color: "var(--card-foreground)",
+                border: "1px solid var(--border)",
+              },
+              success: {
+                iconTheme: { primary: "var(--primary)", secondary: "var(--primary-foreground)" },
+              },
+            }}
+          />
 
           <ClickSpark
             sparkColor="var(--primary)"
@@ -94,6 +95,7 @@ export default function RootLayout({
             easing="ease-out"
             extraScale={1}
           >
+            <SiteHeader />
             {children}
           </ClickSpark>
         </TooltipProvider>

@@ -2,7 +2,7 @@
 
 import type Lenis from "lenis";
 
-const DEFAULT_OFFSET = 24;
+const DEFAULT_OFFSET = 80;
 
 let lenisInstance: Lenis | null = null;
 
