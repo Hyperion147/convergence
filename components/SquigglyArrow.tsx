@@ -12,6 +12,7 @@ export default function SquigglyArrow() {
 
   return (
     <div
+      className="hidden sm:block"
       style={{
         position: "fixed",
         bottom: "50px",
